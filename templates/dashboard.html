@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Attendance System</title>
+   <style>
+    body {
+        text-align: center;
+        font-family: Arial;
+        background-color: #121212; /* BLACK */
+        color: white;
+    }
+
+    h1 {
+        margin-top: 40px;
+    }
+
+    .status {
+        margin: 20px;
+        font-size: 20px;
+        color: #00bfff;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .start { background-color: green; color: white; }
+    .stop { background-color: red; color: white; }
+    .download { background-color: blue; color: white; }
+    .filter { background-color: purple; color: white; }
+
+    input[type="date"] {
+        padding: 10px;
+        margin: 10px;
+        border-radius: 8px;
+        border: none;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    button:hover {
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+
+    <h1>Face Recognition Attendance System</h1>
+
+    <div class="status">
+        Status: {{ status }}
+    </div>
+
+    <!-- Start / Stop -->
+    <a href="/start">
+        <button class="start">Start</button>
+    </a>
+
+    <a href="/stop">
+        <button class="stop">Stop</button>
+    </a>
+
+    <!-- Download Button -->
+    <button class="download" onclick="toggleFilter()">
+        Download Attendance
+    </button>
+
+    <!-- Hidden Date Range Filter -->
+    <div id="dateFilter" style="display:none;">
+        <form action="/download_by_date" method="POST">
+            
+            <label>From:</label><br>
+            <input type="date" name="start_date" required><br>
+
+            <label>To:</label><br>
+            <input type="date" name="end_date" required><br>
+
+            <button class="filter">Download</button>
+        </form>
+    </div>
+
+    <p>Press <b>Q</b> in camera window to exit manually.</p>
+
+    <script>
+        function toggleFilter() {
+            var x = document.getElementById("dateFilter");
+            if (x.style.display === "none") {
+                x.style.display = "block";
+            } else {
+                x.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

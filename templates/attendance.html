@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+</head>
+<body>
+
+    <h1>Attendance Records</h1>
+
+    <!-- 📅 DATE FILTER -->
+    <form method="GET">
+        <label>Select Date:</label>
+        <input type="date" name="date" value="{{ selected_date }}">
+        <input type="submit" value="Filter">
+    </form>
+
+    <br>
+
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>DateTime</th>
+        </tr>
+
+        {% for row in rows %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/download">Download Attendance CSV</a>
+    <br>
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

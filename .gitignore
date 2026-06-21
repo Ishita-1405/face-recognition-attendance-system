@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+myenv/
+
+# Database
+database.db
+
+# Attendance files
+data/attendance.csv
+data/filtered_attendance.csv
+
+# Uploaded files
+uploaded.jpg
+
+# Unknown face images
+unknown/
+
+# VS Code settings
+.vscode/
+
+# Face dataset
+static/faces/
+
+# Face encodings
+data/gril_team_face_encodings.pkl
